@@ -1,0 +1,125 @@
+Bartin Garaj - Temsili arac fotografi kaynaklari
+
+Bu dosyadaki yerel WebP gorseller marka/model ornekleridir; ilan edilen belirli
+araclarin fotografi degildir. Gorseller yeniden boyutlandirilip WebP bicimine
+donusturulmustur. Her gorsel kendi kaynak lisansindaki kosullara tabidir.
+
+dacia-duster.webp
+  2019 Dacia Duster Essential - Vauxford - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2019_Dacia_Duster_Essential.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+dacia-sandero.webp
+  2017 Dacia Sandero Ambiance SCE facelift 1.0 Front - Vauxford - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2017_Dacia_Sandero_Ambiance_SCE_facelift_1.0_Front.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+dacia-logan.webp
+  Dacia Logan III (cropped) - JanekJankowski - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Dacia_Logan_III_(cropped).jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+fiat-egea.webp
+  Fiat Egea in Pendik Istanbul - Carl9311 - CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Fiat_Egea_in_Pendik_Istanbul.jpg
+  https://creativecommons.org/licenses/by/4.0/
+
+fiat-doblo.webp
+  2017 Fiat Doblo (263 Series II) SWB van - EurovisionNim - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2017_Fiat_Doblo_(263_Series_II)_SWB_van_(2018-09-03)_02.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+fiat-linea.webp
+  Fiat Linea - Thomas doerfer - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Fiat_Linea.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+ford-focus.webp
+  2018 Ford Focus sedan (front) - User3204 - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2018_Ford_Focus_sedan_(front).jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+ford-fiesta.webp
+  2020 Ford Fiesta ST-Line Edition EcoBoost - Harvey Bold - CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:2020_Ford_Fiesta_ST-Line_Edition_EcoBoost_-_999cc_1.0_(95PS)_Petrol_-_Moondust_Silver_-_02-2024,_Front.jpg
+  https://creativecommons.org/licenses/by/4.0/
+
+ford-transit-courier.webp
+  Ford Transit Courier 1.5 TDCi (2020) - Charles from Port Chester, New York - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Ford_Transit_Courier_1.5_TDCi_(2020)_(52102069899).jpg
+  https://creativecommons.org/licenses/by/2.0/
+
+hyundai-i20.webp
+  2018 Hyundai i20 SE MPi 1.2 Front - Vauxford - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2018_Hyundai_i20_SE_MPi_1.2_Front.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+hyundai-accent-blue.webp
+  Hyundai Accent Blue in Dhaka, 20150618 - Aashaa - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Hyundai_Accent_Blue_in_Dhaka,_20150618.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+hyundai-tucson.webp
+  2018 Hyundai Tucson Premium SE CRDi 2WD facelift 2.0 Front - Vauxford - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2018_Hyundai_Tucson_Premium_SE_CRDi_2WD_facelift_2.0_Front.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+opel-astra.webp
+  Opel Astra 1.6 CDTI ecoFLEX Dynamic - M 93 - CC BY-SA 3.0 DE
+  https://commons.wikimedia.org/wiki/File:Opel_Astra_1.6_CDTI_ecoFLEX_Dynamic_(K)_–_Frontansicht,_23._Dezember_2016,_Düsseldorf.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/de/
+
+opel-corsa.webp
+  Opel Corsa-e at IAA 2019 - Alexander Migl - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Opel_Corsa-e_at_IAA_2019_IMG_0738.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+opel-insignia.webp
+  Opel Insignia OPC touring - Ecogarf - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Opel_Insignia_OPC_touring.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+renault-clio.webp
+  Renault Clio V Genf 2019 - Alexander Migl - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Renault_Clio_V_Genf_2019_1Y7A5590.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+renault-megane.webp
+  2017 Renault Megane Intens - TuRbO_J from Adelaide, Australia - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:2017_Renault_Megane_Intens.jpg
+  https://creativecommons.org/licenses/by/2.0/
+
+renault-symbol.webp
+  Renault Symbol 1.6 Expression 2014 - order_242 from Chile - CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Renault_Symbol_1.6_Expression_2014_(15096285939).jpg
+  https://creativecommons.org/licenses/by-sa/2.0/
+
+toyota-corolla.webp
+  Toyota Corolla E210 sedan Shishi 01 2022-06-13 - JamesYoung8167 - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Toyota_Corolla_E210_sedan_Shishi_01_2022-06-13.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+toyota-yaris.webp
+  2020 Toyota Yaris Design HEV CVT 1.5 Front - Vauxford - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+toyota-c-hr.webp
+  2017 Toyota C-HR Koba 2WD hatchback - EurovisionNim - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2017_Toyota_C-HR_(NGX10R)_Koba_2WD_hatchback_(2018-08-06)_01.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+volkswagen-golf.webp
+  2017 Volkswagen Golf (5G MY17) - Allie_Caulfield from Germany - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Golf_(5G_MY17)_1.4_SE_TSI_hatchback_(2017-08-30).jpg
+  https://creativecommons.org/licenses/by/2.0/
+
+volkswagen-passat.webp
+  Volkswagen Passat B8 Variant 2.0 TDI (2016) - Charles from Port Chester, New York - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_B8_Variant_2.0_TDI_(2016)_(53047296704).jpg
+  https://creativecommons.org/licenses/by/2.0/
+
+volkswagen-caddy.webp
+  Volkswagen Caddy Maxi 2015 01 - Michal Gregor - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Volkswagen_Caddy_Maxi_2015_01.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/

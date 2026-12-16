@@ -37,6 +37,32 @@
     "Station wagon": "stationwagon",
     "Ticari": "ticari",
   };
+  const MODEL_FOTOGRAFLARI = new Map([
+    ["Dacia|Duster", "/static/arabalar/dacia-duster.webp"],
+    ["Dacia|Sandero", "/static/arabalar/dacia-sandero.webp"],
+    ["Dacia|Logan", "/static/arabalar/dacia-logan.webp"],
+    ["Fiat|Egea", "/static/arabalar/fiat-egea.webp"],
+    ["Fiat|Doblo", "/static/arabalar/fiat-doblo.webp"],
+    ["Fiat|Linea", "/static/arabalar/fiat-linea.webp"],
+    ["Ford|Focus", "/static/arabalar/ford-focus.webp"],
+    ["Ford|Fiesta", "/static/arabalar/ford-fiesta.webp"],
+    ["Ford|Transit Courier", "/static/arabalar/ford-transit-courier.webp"],
+    ["Hyundai|i20", "/static/arabalar/hyundai-i20.webp"],
+    ["Hyundai|Accent Blue", "/static/arabalar/hyundai-accent-blue.webp"],
+    ["Hyundai|Tucson", "/static/arabalar/hyundai-tucson.webp"],
+    ["Opel|Astra", "/static/arabalar/opel-astra.webp"],
+    ["Opel|Corsa", "/static/arabalar/opel-corsa.webp"],
+    ["Opel|Insignia", "/static/arabalar/opel-insignia.webp"],
+    ["Renault|Clio", "/static/arabalar/renault-clio.webp"],
+    ["Renault|Megane", "/static/arabalar/renault-megane.webp"],
+    ["Renault|Symbol", "/static/arabalar/renault-symbol.webp"],
+    ["Toyota|Corolla", "/static/arabalar/toyota-corolla.webp"],
+    ["Toyota|Yaris", "/static/arabalar/toyota-yaris.webp"],
+    ["Toyota|C-HR", "/static/arabalar/toyota-c-hr.webp"],
+    ["Volkswagen|Golf", "/static/arabalar/volkswagen-golf.webp"],
+    ["Volkswagen|Passat", "/static/arabalar/volkswagen-passat.webp"],
+    ["Volkswagen|Caddy", "/static/arabalar/volkswagen-caddy.webp"],
+  ]);
   const sayi = new Intl.NumberFormat("tr-TR");
 
   let ilanlar = []; // { veri, kart, arananBaslik }
@@ -90,8 +116,24 @@
     makale.setAttribute("aria-labelledby", baslikId);
 
     const gorsel = ogeOlustur("div", "kart-gorsel");
-    gorsel.appendChild(kasaCizimi(ilan.kasa));
+    const fotografYolu = MODEL_FOTOGRAFLARI.get(ilan.marka + "|" + ilan.model);
+    if (fotografYolu) {
+      const fotograf = ogeOlustur("img", "kart-fotografi");
+      fotograf.src = fotografYolu;
+      fotograf.alt = "Temsili fotoğraf: " + ilan.marka + " " + ilan.model;
+      fotograf.loading = "lazy";
+      fotograf.decoding = "async";
+      fotograf.addEventListener("error", function () {
+        gorsel.replaceChild(kasaCizimi(ilan.kasa), fotograf);
+      }, { once: true });
+      gorsel.appendChild(fotograf);
+    } else {
+      gorsel.appendChild(kasaCizimi(ilan.kasa));
+    }
     const etiketler = ogeOlustur("div", "etiketler");
+    if (fotografYolu) {
+      etiketler.appendChild(ogeOlustur("span", "etiket", "Temsili fotoğraf"));
+    }
     if (ilan.ornek) {
       etiketler.appendChild(ogeOlustur("span", "etiket", "Örnek ilan"));
     }

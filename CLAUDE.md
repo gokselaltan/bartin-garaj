@@ -12,7 +12,7 @@
 - Eğitim projesidir. Örnek ilanlar uydurmadır ve sitede "Örnek ilan" etiketi taşır.
 - Stajdaki projenin kodu ve verisi kullanılmaz.
 
-**Kapsam dışı [K]:** üyelik, telefon, plaka, satıcı adı, fotoğraf yükleme, ziyaretçinin ilan silmesi, il ve mahalle, React, Bootstrap, CDN.
+**Kapsam dışı [K]:** üyelik, telefon, plaka, satıcı adı, ziyaretçinin fotoğraf yüklemesi, ziyaretçinin ilan silmesi, il ve mahalle, React, Bootstrap, CDN.
 
 ## 2. Teknoloji
 
@@ -33,7 +33,7 @@ bartin-garaj/
 ├── .gitignore          data/  .venv/  __pycache__/  .env
 ├── data/               site.db ve gizli_anahtar burada üretilir, repoya girmez
 ├── templates/          base, index, icerikler, ekle, hakkinda, yonetim_giris, yonetim (.html)
-├── static/             style.css, script.js, tema.js, kasalar.svg (kart çizimleri)
+├── static/             style.css, script.js, tema.js, kasalar.svg, arabalar/ (yerel WebP), gorsel-kaynaklari.txt
 ├── screenshots/
 ├── README.md  AI_NOTLARI.md  TEST_NOTLARI.md  CLAUDE.md
 ```
@@ -189,7 +189,7 @@ Bu CSP yüzünden HTML içinde `<script>` bloğu, `onclick` ve `style="..."` kul
 
 - [Ş] 390 px'te yatay taşma yok. Her alanın `<label>`'ı var, odak çerçevesi görünür, her şeye Tab ile ulaşılır.
 - [K] Sayaç ve mesajlar `aria-live="polite"`. Hata mesajı ilgili alanın yanında.
-- [K] Kart görseli kasa tipine göre basit, özgün çizim. Marka logosu ve internetten fotoğraf yok.
+- [K] Kartlarda marka/model ile eşleşen, yerel ve sıkıştırılmış temsili fotoğraf kullanılır; seed ilanlarında yıl ve kasa da eşleşmeye yardımcı olur. Fotoğraf dosyaları veritabanına yazılmaz ve kartta "Temsili fotoğraf" etiketi görünür. Görsel oranı geniş ekranda 16:9, dar ekranda 4:3'tür. Kaynak ve lisanslar `static/gorsel-kaynaklari.txt` içinde belirtilir ve Hakkında sayfasından açılır. Fotoğraf yoksa kasa tipine göre özgün çizim gösterilir. Marka logosu kullanılmaz.
 
 ### Hava durumu [K, Göksel'in kesin isteği]
 - Kaynak: **Open-Meteo** (`api.open-meteo.com/v1/forecast`), enlem 41.63, boylam 32.34. Anahtar istemez. `current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day`, `timezone=Europe/Istanbul`.

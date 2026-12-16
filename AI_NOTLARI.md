@@ -134,6 +134,42 @@ A: Vitrin
 
 ---
 
+## Copilot: Marka/model araç fotoğrafları
+
+- **Tarih:** 2026-12-16
+- **Araç:** Copilot SDK in VS Code
+- **Amaç:** Ders projesindeki araç kartlarına, veritabanını büyütmeden marka/model ile eşleşen temsili görseller eklemek.
+
+**Promptlar (tam metin):**
+
+```
+sitede araba kartlarında hiç fotoğraf yok. Database i çok fazla yormayacak küçük boyutta, aracın marka modeliyle doğrudan ilgili fotoğraf koysak nasıl olur?
+```
+
+```
+Bu site sadece dersimizin final projesi. Dolayısıyla live a zaten çıkmayacağız. Önemli olan geliştirmeyi yapmak ve göze hitap eden bir tasarımla bunu yapmak tabii ki güzel olur.
+```
+
+```
+görselleri doğrudan başlıktaki gibi arayıp öyle bulup koyduğunu varsayıyorum. Bazı görsellerde yanlışlar var. Mesela toyota corolla 2022 sedan. Google a basitçe zaten başlıktaki yazıyı yazdığında alakalı birden fazla fotoğraf mutlaka gelecektir.
+```
+
+**Seçim:** Tüm seed marka/modelleri için.
+
+**Yanıt özeti:**
+- Fotoğraflar SQLite yerine yerel WebP dosyaları olarak eklendi; kart görseli dosya yolunu marka/model eşleşmesiyle seçer.
+- Kartlar görselin temsili olduğunu belirtir. Yüklenemeyen veya eşleşmeyen görselde kasa çizimi gösterilir.
+- Kaynaklar ve Creative Commons lisansları `static/gorsel-kaynaklari.txt` içinde listelenir.
+- İlk seçimde bazı görseller ilanlardaki yıl ve kasa biçimiyle yeterince uyuşmuyordu. Seed ilanlarının belirgin örnekleri (Corolla 2022 sedan, Clio V, Focus 2018 sedan, Doblo 2017 van, Caddy Maxi 2015 ve Passat Variant) bu ayrıntılara göre güncellendi; dar ekranda fotoğraf oranı 4:3, genişte 16:9 yapıldı. Kaynak listesi Hakkında sayfasına taşındı.
+
+**Karar:**
+> GÖKSEL YAZACAK
+
+**Gerekçe:**
+> GÖKSEL YAZACAK
+
+---
+
 ## Kod açıklamaları
 
 İki açıklamayı Göksel kendi sözleriyle yazar. Aşağıda yalnızca kod parçaları ve dosya adları var.
