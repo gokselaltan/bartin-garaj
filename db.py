@@ -8,6 +8,8 @@ from pathlib import Path
 
 from flask import g
 
+from dogrulama import RENKLER
+
 KOK = Path(__file__).resolve().parent
 VERI_KLASORU = KOK / "data"
 DB_YOLU = VERI_KLASORU / "site.db"
@@ -29,10 +31,12 @@ def semayi_kur(baglanti):
     baglanti.executescript(SEMA_YOLU.read_text(encoding="utf-8"))
     sutunlar = {satir["name"] for satir in baglanti.execute("PRAGMA table_info(ilan)")}
     if "renk" not in sutunlar:
+        # ALTER TABLE'da ? parametresi kullanılamaz. Değerler kullanıcıdan değil,
+        # koddaki sabit RENKLER listesinden gelir; liste burada ikinci kez yazılmaz.
+        izinli = ", ".join("'" + renk + "'" for renk in RENKLER)
         baglanti.execute(
             "ALTER TABLE ilan ADD COLUMN renk TEXT NOT NULL DEFAULT 'Belirtilmemiş' "
-            "CHECK (renk IN ('Beyaz','Siyah','Gri','Gümüş','Kırmızı','Mavi','Lacivert','Yeşil',"
-            "'Kahverengi','Bej','Sarı','Turuncu','Mor','Diğer','Belirtilmemiş'))"
+            f"CHECK (renk IN ({izinli}))"
         )
 
 

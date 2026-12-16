@@ -134,6 +134,38 @@ A: Vitrin
 
 ---
 
+## Laboratuvar hazırlığı: GitHub ve Codespaces
+
+- **Tarih:** 2026-12-16
+- **Araç:** Claude Code (Claude Opus 5.5), Claude masaüstü uygulaması
+- **Amaç:** Laboratuvardaki, program kurulamayan bilgisayarda projeye devam edebilmek.
+
+**Promptlar (tam metin, sırayla):**
+
+```
+Bugün 13:30 da derste bunu geliştirmeye devam edeceğiz ama laboratuvarda farklı bir bilgisayarda bunu yapmak açıkçası canımı sıkıyor. Oradaki bilgisayara bir şey yükleyemiyorum. Bu problem oluşturur mu?
+```
+
+```
+https://github.com/gokselaltan/bartin-garaj
+
+Açtım şimdi ne yapacağız
+```
+
+**Yanıt özeti:**
+- Öneri: GitHub Codespaces (şartnamede adı geçiyor). Tarayıcıda çalışır, laboratuvar bilgisayarına kurulum gerekmez; `data/` repoda olmadığı için veritabanı orada `seed.py` ile sıfırdan kurulur.
+- Proje Git deposu yapıldı, çalışır durumda üç commit oluşturuldu (proje planı; veritabanı; sayfalar, API, liste ve vitrin) ve GitHub'a gönderildi. Göndermeden önce temiz bir kopyada `seed.py` ve bütün sayfalar denendi.
+- Dört commit'e bölmek, ara aşamalardaki dosyaları yeniden yazmayı (olmayan bir geçmiş uydurmayı) gerektireceği için üç commit'te kalındı.
+- Ortak bilgisayar için uyarılar: şifre kaydettirmemek, oturumları kapatmak, Codespace'i durdurmak.
+
+**Karar:**
+> GÖKSEL YAZACAK
+
+**Gerekçe:**
+> GÖKSEL YAZACAK
+
+---
+
 ## Copilot: Marka/model araç fotoğrafları
 
 - **Tarih:** 2026-12-16
@@ -217,6 +249,40 @@ Renkler undefined görünüyor. Bu problemi aşalım. Hata nerede? Önce onu aç
 - Kart kodu `ilan.renk` değerini doğrudan metne ekliyordu; renk alanı olmayan/eski bir API yanıtında JavaScript bunu `"undefined"` olarak gösteriyordu.
 - Güncel API ve SQLite verisi kontrol edildi; renk değerleri mevcut. `tema.js` tema seçimini yapıyor ve ilan kartı verisini üretmiyor. Eski çalışan Flask süreci ile güncel `script.js` sürümlerinin uyuşmaması olası nedendi.
 - API artık eksik/boş rengi `Belirtilmemiş` olarak döndürür; kart da eski veya eksik API yanıtında `undefined` yazmak yerine aynı geri dönüşü kullanır.
+
+**Karar:**
+> GÖKSEL YAZACAK
+
+**Gerekçe:**
+> GÖKSEL YAZACAK
+
+---
+
+## Laboratuvar değişikliklerinin incelenmesi ve düzeltmeler
+
+- **Tarih:** 2026-12-16
+- **Araç:** Claude Code (Claude Opus 5.5), Claude masaüstü uygulaması
+- **Amaç:** Codespaces'te Copilot ile yapılan değişiklikleri incelemek ve bulunan sorunları gidermek.
+
+**Promptlar (tam metin, sırayla):**
+
+```
+Bartın-garaj lab setup diye bir konuşmamız var. Onu burayla birleştir. Üzerine de benim laboratuvarda codespacesteki AI ile yaptığım değişikliklere de bir bak. Private a çektim tekrar repoyu. Ama sen de yazarlar arasında olduğun için görebiliyorsundur diye düşünüyorum
+```
+
+```
+Düzelt
+```
+
+**Yanıt özeti:**
+- "Bartın-garaj lab setup" adlı konuşma bu bilgisayardaki Claude Code oturumlarında bulunamadı; claude.ai sohbetiyse Claude Code'un ona erişimi yok. Metni verilirse kararları ve promptları bu dosyaya işlenecek.
+- Gizli repoya erişim commit'teki "Co-Authored-By" satırından değil, bu bilgisayardaki Git'in kayıtlı GitHub girişinden geliyor.
+- Laboratuvardaki üç commit buraya çekildi ve denendi: 22 kartın hepsinde fotoğraf yükleniyor, eski veritabanına renk sütunu kayıpsız eklendi.
+- Bulunan sorunlar ve yapılan düzeltmeler:
+  1. "undefined" hatasının kök nedeni eski Flask süreciydi (`debug=False` iken kod değişince sunucu kendini yenilemez). API'ye eklenen renk yedeği gereksizdi (sütun NOT NULL ve CHECK'li); kaldırıldı.
+  2. Renk listesi üç yerde yazılıydı. `db.py`'deki güncelleme artık listeyi `dogrulama.RENKLER`'den üretiyor.
+  3. Fotoğraf yüklenemeyince kasa çizimi geliyor ama "Temsili fotoğraf" etiketi kalıyordu; artık etiket de kalkıyor.
+- Dokunulmayanlar: fotoğraf eşlemesinin `script.js`'te elle tutulması ve bazı fotoğraflarda yabancı plakaların görünmesi.
 
 **Karar:**
 > GÖKSEL YAZACAK

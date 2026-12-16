@@ -90,8 +90,7 @@ def api_ilanlar():
     ilanlar = []
     for satir in satirlar:
         ilan = dict(satir)
-        renk = ilan.get("renk")
-        ilan["renk"] = renk.strip() if isinstance(renk, str) and renk.strip() else "Belirtilmemiş"
+        # renk boş gelemez: sütun NOT NULL, değeri CHECK listesinden (schema.sql)
         ilan["ornek"] = bool(ilan["ornek"])
         ilanlar.append(ilan)
     return jsonify(ilanlar)

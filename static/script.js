@@ -119,23 +119,24 @@
     makale.setAttribute("aria-labelledby", baslikId);
 
     const gorsel = ogeOlustur("div", "kart-gorsel");
+    const etiketler = ogeOlustur("div", "etiketler");
     const fotografYolu = MODEL_FOTOGRAFLARI.get(ilan.marka + "|" + ilan.model);
     if (fotografYolu) {
       const fotograf = ogeOlustur("img", "kart-fotografi");
+      const fotografEtiketi = ogeOlustur("span", "etiket", "Temsili fotoğraf");
       fotograf.src = fotografYolu;
       fotograf.alt = "Temsili fotoğraf: " + ilan.marka + " " + ilan.model;
       fotograf.loading = "lazy";
       fotograf.decoding = "async";
+      // Fotoğraf yüklenemezse yerine kasa çizimi gelir; "Temsili fotoğraf" etiketi de kalkar.
       fotograf.addEventListener("error", function () {
         gorsel.replaceChild(kasaCizimi(ilan.kasa), fotograf);
+        fotografEtiketi.remove();
       }, { once: true });
       gorsel.appendChild(fotograf);
+      etiketler.appendChild(fotografEtiketi);
     } else {
       gorsel.appendChild(kasaCizimi(ilan.kasa));
-    }
-    const etiketler = ogeOlustur("div", "etiketler");
-    if (fotografYolu) {
-      etiketler.appendChild(ogeOlustur("span", "etiket", "Temsili fotoğraf"));
     }
     if (ilan.ornek) {
       etiketler.appendChild(ogeOlustur("span", "etiket", "Örnek ilan"));

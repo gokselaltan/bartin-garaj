@@ -5,6 +5,8 @@ Gönderilen ilanın denetimi 4. aşamada buraya eklenecek.
 """
 
 KASALAR = ["Sedan", "Hatchback", "SUV", "Station wagon", "Ticari"]
+# db.py eski veritabanlarına renk sütununu eklerken de bu listeyi kullanır.
+# Değerlerde tek tırnak (') olmamalıdır.
 RENKLER = [
     "Beyaz", "Siyah", "Gri", "Gümüş", "Kırmızı", "Mavi", "Lacivert", "Yeşil",
     "Kahverengi", "Bej", "Sarı", "Turuncu", "Mor", "Diğer", "Belirtilmemiş",
