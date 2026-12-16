@@ -152,13 +152,16 @@
 
     const ozellikler = ogeOlustur("ul", "ozellikler");
     ozellikler.setAttribute("aria-label", "Özellikler");
+    const renk = typeof ilan.renk === "string" && ilan.renk.trim()
+      ? ilan.renk.trim()
+      : "Belirtilmemiş";
     [
       ilan.yil,
       sayi.format(ilan.km) + " km",
       ilan.yakit,
       ilan.vites,
       ilan.kasa,
-      "Renk: " + ilan.renk,
+      renk,
     ].forEach(function (bilgi) {
       ozellikler.appendChild(ogeOlustur("li", "", String(bilgi)));
     });

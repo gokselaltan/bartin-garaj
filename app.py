@@ -90,6 +90,8 @@ def api_ilanlar():
     ilanlar = []
     for satir in satirlar:
         ilan = dict(satir)
+        renk = ilan.get("renk")
+        ilan["renk"] = renk.strip() if isinstance(renk, str) and renk.strip() else "Belirtilmemiş"
         ilan["ornek"] = bool(ilan["ornek"])
         ilanlar.append(ilan)
     return jsonify(ilanlar)
