@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}{% endblock %} · {{ site_adi }}</title>
+  {# tema.js style.css'ten ÖNCE ve defer OLMADAN yüklenir: sayfa çizilmeden tema belli olur, beyaz parlama olmaz. #}
+  <script src="{{ url_for('static', filename='tema.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block betik %}{% endblock %}
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="logo" href="{{ url_for('ana_sayfa') }}">{{ site_adi }}</a>
+
+      <nav class="menu" aria-label="Ana menü">
+        <ul>
+          {% for uc, ad in menu %}
+          <li><a href="{{ url_for(uc) }}"{% if request.endpoint == uc %} aria-current="page"{% endif %}>{{ ad }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      {# JavaScript yoksa düğme işe yaramaz, bu yüzden gizli başlar; tema.js görünür yapar. #}
+      {# Kayan anahtar: solda güneş, sağda ay. Topuz aydınlıkta solda, karanlıkta sağda durur.
+         Simgeler süstür (aria-hidden); düğmenin adı gizli metinden gelir ve yapacağı işi söyler. #}
+      <button type="button" id="tema-dugmesi" class="tema-dugmesi" hidden>
+        <span class="tema-ray" aria-hidden="true">
+          <span class="tema-topuz"></span>
+          <svg class="tema-ikon gunes" viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+          <svg class="tema-ikon ay" viewBox="0 0 24 24" focusable="false">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span id="tema-metni" class="gorunmez">Karanlık temaya geç</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="icerik" class="sayfa" tabindex="-1">
+    {% block icerik %}{% endblock %}
+  </main>
+
+  <footer class="alt">
+    <p>{{ site_adi }} bir eğitim projesidir (BPR201). Örnek ilanlar uydurmadır.</p>
+  </footer>
+</body>
+</html>

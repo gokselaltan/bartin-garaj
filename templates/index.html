@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block baslik %}Ana Sayfa{% endblock %}
+{% block betik %}<script src="{{ url_for('static', filename='script.js') }}" defer></script>{% endblock %}
+{% block icerik %}
+{# Vitrin. Şartname: site adı, hedef kitle, kısa tanıtım, içerik sayısı, İçerikler bağlantısı.
+   Arama ve süzgeçler yalnızca İçerikler sayfasındadır. #}
+<section class="serit" aria-labelledby="site-basligi">
+  <div class="serit-metin">
+    <h1 id="site-basligi">{{ site_adi }}</h1>
+    <p class="hedef">{{ hedef_kitle }} için.</p>
+    <p class="tanitim">
+      Merkez, Amasra, Kurucaşile ve Ulus'taki ikinci el araç ilanları tek yerde.
+      Başlıkta ara, ilçeye, markaya ve fiyata göre süz; satıyorsan ilanını gönder,
+      onaydan sonra herkes görsün.
+    </p>
+  </div>
+  <div class="serit-yan">
+    <p class="ilan-sayisi"><strong>{{ ilan_sayisi }}</strong> ilan yayında</p>
+    <p class="serit-dugmeler">
+      <a class="dugme" href="{{ url_for('icerikler') }}">İlanlarda ara</a>
+      <a class="dugme dugme-ikincil" href="{{ url_for('ekle') }}">İlan ver</a>
+    </p>
+  </div>
+</section>
+
+<section class="bolum" aria-labelledby="ilce-basligi">
+  <h2 id="ilce-basligi">İlçeye göre ilanlar</h2>
+  <ul class="ilceler">
+    {% for ilce, sayi in ilceler %}
+    <li>
+      <a class="ilce-karti" href="{{ url_for('icerikler', ilce=ilce) }}">
+        <span class="ilce-adi">{{ ilce }}</span>
+        <span class="ilce-sayisi">{{ sayi }} ilan</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{# 7. aşama: Bartın hava durumu kutusu buraya gelecek. #}
+
+<section class="bolum" aria-labelledby="son-basligi">
+  <div class="bolum-ust">
+    <h2 id="son-basligi">Son eklenen ilanlar</h2>
+    <a href="{{ url_for('icerikler') }}">Tüm ilanları gör</a>
+  </div>
+  <p id="durum-mesaji" class="durum-mesaji">İlanlar yükleniyor…</p>
+  <ul id="vitrin-kartlari" class="kartlar kartlar-vitrin"></ul>
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block baslik %}İlanlar{% endblock %}
+{% block betik %}<script src="{{ url_for('static', filename='script.js') }}" defer></script>{% endblock %}
+{% block icerik %}
+<div class="sayfa-basi">
+  <h1>İlanlar</h1>
+  <p>Bartın'daki ikinci el araç ilanları. Arama yalnızca ilan başlığında yapılır.</p>
+</div>
+
+{# Arama ve süzgeçler. Davranış static/script.js'te. #}
+<div class="liste-duzeni">
+  <aside class="suzgecler" aria-labelledby="suzgec-baslik">
+    <h2 id="suzgec-baslik" class="suzgec-baslik">Ara ve süz</h2>
+    <form id="suzgec-formu" role="search" novalidate>
+      {# Veri gelene kadar alanlar kapalı; script.js açar. #}
+      <fieldset id="suzgec-alanlari" class="suzgec-alanlari" disabled>
+        <legend class="gorunmez">İlan süzgeçleri</legend>
+
+        <div class="alan alan-genis">
+          <label for="ara">Başlıkta ara</label>
+          <input type="search" id="ara" name="ara" autocomplete="off" placeholder="ör. Egea, hibrit, 4x4">
+        </div>
+
+        <div class="alan">
+          <label for="ilce">İlçe</label>
+          <select id="ilce" name="ilce"><option value="">Hepsi</option></select>
+        </div>
+
+        <div class="alan">
+          <label for="marka">Marka</label>
+          <select id="marka" name="marka"><option value="">Hepsi</option></select>
+        </div>
+
+        <div class="alan">
+          <label for="model">Model</label>
+          <select id="model" name="model"><option value="">Hepsi</option></select>
+        </div>
+
+        <div class="alan">
+          <label for="kasa">Kasa</label>
+          <select id="kasa" name="kasa"><option value="">Hepsi</option></select>
+        </div>
+
+        <div class="alan">
+          <label for="yakit">Yakıt</label>
+          <select id="yakit" name="yakit"><option value="">Hepsi</option></select>
+        </div>
+
+        <div class="alan">
+          <label for="vites">Vites</label>
+          <select id="vites" name="vites"><option value="">Hepsi</option></select>
+        </div>
+
+        <div class="alan alan-genis">
+          <label for="fiyat">En yüksek fiyat</label>
+          <select id="fiyat" name="fiyat">
+            <option value="">Hepsi</option>
+            {% for sinir in fiyat_sinirlari %}
+            <option value="{{ sinir }}">{{ "{:,}".format(sinir).replace(",", ".") }} TL</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="button" id="temizle" class="dugme dugme-ikincil alan-genis">Temizle</button>
+      </fieldset>
+    </form>
+  </aside>
+
+  <section class="sonuclar" aria-labelledby="sonuc-baslik">
+    <div class="sonuc-ust">
+      <h2 id="sonuc-baslik" class="gorunmez">Sonuçlar</h2>
+      <p id="sayac" class="sayac" aria-live="polite"></p>
+    </div>
+    <p id="durum-mesaji" class="durum-mesaji">İlanlar yükleniyor…</p>
+    <p id="bos-sonuc" class="bos-sonuc" aria-live="polite" hidden>
+      Aramana uyan ilan yok. Süzgeçleri gevşet ya da <strong>Temizle</strong>'ye bas.
+    </p>
+    <ul id="kartlar" class="kartlar"></ul>
+  </section>
+</div>
+{% endblock %}

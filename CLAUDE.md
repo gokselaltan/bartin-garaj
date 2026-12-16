@@ -33,7 +33,7 @@ bartin-garaj/
 ├── .gitignore          data/  .venv/  __pycache__/  .env
 ├── data/               site.db ve gizli_anahtar burada üretilir, repoya girmez
 ├── templates/          base, index, icerikler, ekle, hakkinda, yonetim_giris, yonetim (.html)
-├── static/             style.css, script.js, tema.js
+├── static/             style.css, script.js, tema.js, kasalar.svg (kart çizimleri)
 ├── screenshots/
 ├── README.md  AI_NOTLARI.md  TEST_NOTLARI.md  CLAUDE.md
 ```
@@ -42,8 +42,8 @@ bartin-garaj/
 
 [Ş] Menü her sayfada aynı, adlar değişmez: **Ana Sayfa · İçerikler · Ekle · Hakkında**
 
-- **Ana Sayfa:** site adı, hedef kitle, kısa tanıtım, yayındaki ilan sayısı, İçerikler bağlantısı, Bartın hava durumu kutusu [K].
-- **İçerikler** (başlık: "İlanlar"): solda arama ve süzgeçler, sağda kartlar. 390 px'te süzgeçler kartların üstüne iner.
+- **Ana Sayfa (vitrin)** [K, Göksel'in kararı, 2026-12-16]: üstte şerit: site adı, hedef kitle, kısa tanıtım, yayındaki ilan sayısı, İçerikler bağlantısı [Ş]. Altında ilçe kartları (ilçe adı ve ilan sayısı, `/icerikler?ilce=...` bağlantısı), Bartın hava durumu kutusu [K] ve süzgeçsiz "Son eklenen ilanlar" (6 kart). Arama ve süzgeç Ana Sayfa'da yoktur; İçerikler'le aynı sayfa olmasın diye.
+- **İçerikler** (başlık: "İlanlar"): solda arama ve süzgeçler, sağda kartlar. 390 px'te süzgeçler kartların üstüne iner. Arama testleri ve "normal arama" ekran görüntüsü bu sayfada yapılır [Ş]. `?ilce=` ile gelinirse o ilçe seçili açılır; doğrudan açılınca bütün süzgeçler "Hepsi"dir.
 - **Ekle** (başlık: "İlan ver"): form. Gönderince "İlanın alındı, onaydan sonra yayınlanacak" mesajı.
 - **Hakkında:** konuyu seçme gerekçesi ve ziyaretçiye faydası. Gerekçeyi Göksel yazar.
 - **Yönetim** (`/yonetim`): menüde bağlantısı yoktur. Adresi gizlemek güvenlik sayılmaz, koruma giriş denetimidir.

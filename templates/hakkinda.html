@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block baslik %}Hakkında{% endblock %}
+{% block icerik %}
+<div class="dar">
+  <div class="sayfa-basi">
+    <h1>Hakkında</h1>
+  </div>
+
+  <section class="panel">
+    <h2>Bu konuyu neden seçtim</h2>
+    {# Gerekçeyi Göksel yazar (CLAUDE.md, 3. bölüm). #}
+    <p>[GÖKSEL YAZACAK]</p>
+  </section>
+
+  <section class="panel">
+    <h2>Ziyaretçiye faydası</h2>
+    <ul>
+      <li>Bartın'daki ilanları ilçeye göre tek sayfada görürsün, il dışı ilanlarla uğraşmazsın.</li>
+      <li>Başlıkta arama ve süzgeçler yazdıkça çalışır, sayfa yenilenmez.</li>
+      <li>İlanlar yayından önce bir yönetici tarafından incelenir.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Bilmen gerekenler</h2>
+    <p>
+      Bu site BPR201 dersi için hazırlanmış bir eğitim projesidir. "Örnek ilan" etiketli
+      ilanlar uydurmadır; gerçek bir araç veya satıcıyla ilgisi yoktur.
+    </p>
+  </section>
+</div>
+{% endblock %}
