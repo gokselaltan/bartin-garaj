@@ -2,7 +2,7 @@
 from flask import Flask, jsonify, render_template
 
 import db
-from dogrulama import ILCELER, KASALAR, VITESLER, YAKITLAR
+from dogrulama import ILCELER, KASALAR, RENKLER, VITESLER, YAKITLAR
 
 SITE_ADI = "Bartın Garaj"
 HEDEF_KITLE = "Bartın'da ikinci el araç almak veya satmak isteyen kişiler"
@@ -77,7 +77,7 @@ def api_ilanlar():
     """
     satirlar = db.db().execute(
         """
-        SELECT ilan.id, ilan.baslik, ilan.aciklama, ilan.kasa, ilan.yakit, ilan.vites,
+        SELECT ilan.id, ilan.baslik, ilan.aciklama, ilan.kasa, ilan.renk, ilan.yakit, ilan.vites,
                ilan.yil, ilan.km, ilan.fiyat, ilan.ilce, ilan.durum, ilan.ornek, ilan.olusturma,
                model.id AS model_id, model.ad AS model, marka.id AS marka_id, marka.ad AS marka
         FROM ilan
@@ -112,6 +112,7 @@ def api_secenekler():
     return jsonify({
         "markalar": markalar,
         "kasalar": KASALAR,
+        "renkler": RENKLER,
         "yakitlar": YAKITLAR,
         "vitesler": VITESLER,
         "ilceler": ILCELER,

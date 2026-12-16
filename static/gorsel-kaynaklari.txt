@@ -123,3 +123,18 @@ volkswagen-caddy.webp
   Volkswagen Caddy Maxi 2015 01 - Michal Gregor - CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Volkswagen_Caddy_Maxi_2015_01.jpg
   https://creativecommons.org/licenses/by-sa/4.0/
+
+byd-atto-3.webp
+  BYD Atto 3 in Tanah Merah Ferry Terminal - Singapore (13 July '24) - Firzafp - CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:BYD_Atto_3_in_Tanah_Merah_Ferry_Terminal_-_Singapore_(13_July_%2724).jpg
+  https://creativecommons.org/licenses/by/4.0/
+
+mg4-electric.webp
+  MG4 EV in Singapore (14 July '24) - Firzafp - CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:MG4_EV_in_Singapore_(14_July_%2724).jpg
+  https://creativecommons.org/licenses/by/4.0/
+
+tesla-model-y.webp
+  Tesla Model Y CRI 12 2021 2486 - Mariordo (Mario Roberto Durán Ortiz) - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_CRI_12_2021_2486.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/

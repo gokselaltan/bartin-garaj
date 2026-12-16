@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS ilan (
   aciklama TEXT NOT NULL CHECK (length(trim(aciklama)) BETWEEN 1 AND 1000),
   model_id INTEGER NOT NULL REFERENCES model(id),
   kasa TEXT NOT NULL CHECK (kasa IN ('Sedan','Hatchback','SUV','Station wagon','Ticari')),
+  renk TEXT NOT NULL DEFAULT 'Belirtilmemiş'
+    CHECK (renk IN ('Beyaz','Siyah','Gri','Gümüş','Kırmızı','Mavi','Lacivert','Yeşil',
+                    'Kahverengi','Bej','Sarı','Turuncu','Mor','Diğer','Belirtilmemiş')),
   yakit TEXT NOT NULL CHECK (yakit IN ('Benzin','Dizel','LPG','Hibrit','Elektrik')),
   vites TEXT NOT NULL CHECK (vites IN ('Manuel','Otomatik')),
   yil INTEGER NOT NULL CHECK (yil BETWEEN 1950 AND 2100),

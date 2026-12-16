@@ -25,8 +25,15 @@ def baglan(yol=DB_YOLU):
 
 
 def semayi_kur(baglanti):
-    """schema.sql'i çalıştırır. Tablolar zaten varsa hiçbir şey değişmez."""
+    """Şemayı kurar ve eski ilan tablolarına renk sütununu veri kaybı olmadan ekler."""
     baglanti.executescript(SEMA_YOLU.read_text(encoding="utf-8"))
+    sutunlar = {satir["name"] for satir in baglanti.execute("PRAGMA table_info(ilan)")}
+    if "renk" not in sutunlar:
+        baglanti.execute(
+            "ALTER TABLE ilan ADD COLUMN renk TEXT NOT NULL DEFAULT 'Belirtilmemiş' "
+            "CHECK (renk IN ('Beyaz','Siyah','Gri','Gümüş','Kırmızı','Mavi','Lacivert','Yeşil',"
+            "'Kahverengi','Bej','Sarı','Turuncu','Mor','Diğer','Belirtilmemiş'))"
+        )
 
 
 def db():

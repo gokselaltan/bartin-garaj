@@ -38,6 +38,7 @@
     "Ticari": "ticari",
   };
   const MODEL_FOTOGRAFLARI = new Map([
+    ["BYD|Atto 3", "/static/arabalar/byd-atto-3.webp"],
     ["Dacia|Duster", "/static/arabalar/dacia-duster.webp"],
     ["Dacia|Sandero", "/static/arabalar/dacia-sandero.webp"],
     ["Dacia|Logan", "/static/arabalar/dacia-logan.webp"],
@@ -47,6 +48,7 @@
     ["Ford|Focus", "/static/arabalar/ford-focus.webp"],
     ["Ford|Fiesta", "/static/arabalar/ford-fiesta.webp"],
     ["Ford|Transit Courier", "/static/arabalar/ford-transit-courier.webp"],
+    ["MG|MG4 Electric", "/static/arabalar/mg4-electric.webp"],
     ["Hyundai|i20", "/static/arabalar/hyundai-i20.webp"],
     ["Hyundai|Accent Blue", "/static/arabalar/hyundai-accent-blue.webp"],
     ["Hyundai|Tucson", "/static/arabalar/hyundai-tucson.webp"],
@@ -59,6 +61,7 @@
     ["Toyota|Corolla", "/static/arabalar/toyota-corolla.webp"],
     ["Toyota|Yaris", "/static/arabalar/toyota-yaris.webp"],
     ["Toyota|C-HR", "/static/arabalar/toyota-c-hr.webp"],
+    ["Tesla|Model Y", "/static/arabalar/tesla-model-y.webp"],
     ["Volkswagen|Golf", "/static/arabalar/volkswagen-golf.webp"],
     ["Volkswagen|Passat", "/static/arabalar/volkswagen-passat.webp"],
     ["Volkswagen|Caddy", "/static/arabalar/volkswagen-caddy.webp"],
@@ -149,7 +152,14 @@
 
     const ozellikler = ogeOlustur("ul", "ozellikler");
     ozellikler.setAttribute("aria-label", "Özellikler");
-    [ilan.yil, sayi.format(ilan.km) + " km", ilan.yakit, ilan.vites, ilan.kasa].forEach(function (bilgi) {
+    [
+      ilan.yil,
+      sayi.format(ilan.km) + " km",
+      ilan.yakit,
+      ilan.vites,
+      ilan.kasa,
+      "Renk: " + ilan.renk,
+    ].forEach(function (bilgi) {
       ozellikler.appendChild(ogeOlustur("li", "", String(bilgi)));
     });
     govde.appendChild(ozellikler);

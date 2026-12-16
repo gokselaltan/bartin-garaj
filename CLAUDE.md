@@ -101,6 +101,9 @@ CREATE TABLE IF NOT EXISTS ilan (
   aciklama TEXT NOT NULL CHECK (length(trim(aciklama)) BETWEEN 1 AND 1000),
   model_id INTEGER NOT NULL REFERENCES model(id),
   kasa TEXT NOT NULL CHECK (kasa IN ('Sedan','Hatchback','SUV','Station wagon','Ticari')),
+  renk TEXT NOT NULL DEFAULT 'Belirtilmemiş'
+    CHECK (renk IN ('Beyaz','Siyah','Gri','Gümüş','Kırmızı','Mavi','Lacivert','Yeşil',
+                    'Kahverengi','Bej','Sarı','Turuncu','Mor','Diğer','Belirtilmemiş')),
   yakit TEXT NOT NULL CHECK (yakit IN ('Benzin','Dizel','LPG','Hibrit','Elektrik')),
   vites TEXT NOT NULL CHECK (vites IN ('Manuel','Otomatik')),
   yil INTEGER NOT NULL CHECK (yil BETWEEN 1950 AND 2100),
@@ -128,7 +131,9 @@ Denenen tuzaklar:
 - `PRAGMA foreign_keys = ON` her bağlantıda açılmazsa olmayan model numarası kabul ediliyor.
 - Bağlantı kapatılmazsa sonraki yazma "database is locked" hatası verebiliyor. Her istek sonunda kapat.
 
-**seed.py:** 8 marka, her birine 3 model, 15-20 uydurma ilan (`ornek = 1`, `durum = 'yayinda'`). [Ş] En az 5 kart. Tekrar çalışınca kayıtları çoğaltmaz, ziyaretçi ilanlarını silmez. README'de "veritabanı seed.py ile üretilir" yazar [Ş].
+**seed.py:** 11 marka, 27 model ve 22 uydurma ilan (`ornek = 1`, `durum = 'yayinda'`); BYD Atto 3, MG4 Electric ve Tesla Model Y elektrikli örnekler arasındadır. Her örnek ilanın rengi veritabanında tutulur. [Ş] En az 5 kart. Tekrar çalışınca kayıtları çoğaltmaz, yalnızca kendi örnek ilanlarının renklerini günceller ve ziyaretçi ilanlarına dokunmaz.
+
+Mevcut veritabanına `renk` sütunu yoksa `db.py` bunu `Belirtilmemiş` varsayılanıyla ekler; mevcut ilanlar korunur.
 
 ## 7. API
 
@@ -140,7 +145,7 @@ Denenen tuzaklar:
 | `POST /api/ilanlar` | Yeni ilan, her zaman `beklemede` | 201, 400, 413, 429 |
 
 - Hatalar JSON döner: `{"hata": "...", "alanlar": {"baslik": "Başlık boş olamaz"}}`.
-- `sahip` yanıtta yer almaz. Gönderenin ilanı `"benim": true` ile işaretlenir.
+- `sahip` yanıtta yer almaz. Gönderenin ilanı `"benim": true` ile işaretlenir. İlan yanıtlarında `renk`; seçenekler yanıtında izin verilen `renkler` listesi bulunur.
 - [Ş] Boş veya yalnızca boşluktan oluşan başlık 400 döner ve form hata mesajı gösterir. Formda `novalidate` kullan, yoksa tarayıcı isteği hiç göndermez ve sunucu denetimi T9'da kanıtlanamaz.
 
 ## 8. Güvenlik
@@ -190,6 +195,7 @@ Bu CSP yüzünden HTML içinde `<script>` bloğu, `onclick` ve `style="..."` kul
 - [Ş] 390 px'te yatay taşma yok. Her alanın `<label>`'ı var, odak çerçevesi görünür, her şeye Tab ile ulaşılır.
 - [K] Sayaç ve mesajlar `aria-live="polite"`. Hata mesajı ilgili alanın yanında.
 - [K] Kartlarda marka/model ile eşleşen, yerel ve sıkıştırılmış temsili fotoğraf kullanılır; seed ilanlarında yıl ve kasa da eşleşmeye yardımcı olur. Fotoğraf dosyaları veritabanına yazılmaz ve kartta "Temsili fotoğraf" etiketi görünür. Görsel oranı geniş ekranda 16:9, dar ekranda 4:3'tür. Kaynak ve lisanslar `static/gorsel-kaynaklari.txt` içinde belirtilir ve Hakkında sayfasından açılır. Fotoğraf yoksa kasa tipine göre özgün çizim gösterilir. Marka logosu kullanılmaz.
+- [K] İlanın gövde rengi kontrollü seçeneklerden seçilir ve kartın özelliklerinde gösterilir. Elektrikli örnek ilanlar Opel Corsa-e'nin yanına BYD Atto 3, MG4 Electric ve Tesla Model Y'yi ekler; marka/model için yerel temsili görseller kullanılır.
 
 ### Hava durumu [K, Göksel'in kesin isteği]
 - Kaynak: **Open-Meteo** (`api.open-meteo.com/v1/forecast`), enlem 41.63, boylam 32.34. Anahtar istemez. `current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day`, `timezone=Europe/Istanbul`.

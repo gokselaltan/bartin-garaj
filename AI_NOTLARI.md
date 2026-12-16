@@ -170,6 +170,37 @@ görselleri doğrudan başlıktaki gibi arayıp öyle bulup koyduğunu varsayıy
 
 ---
 
+## Copilot: İlan rengi ve elektrikli araç örnekleri
+
+- **Tarih:** 2026-12-16
+- **Araç:** Copilot SDK in VS Code
+- **Amaç:** İlan rengi verisini veritabanında saklamak ve gerçek elektrikli araç marka/modellerini örnek ilanlara eklemek.
+
+**Prompt (tam metin):**
+
+```
+Arabaların rengi databasede yok. Bu veriyi de tutalım artık.
+Bir diğer husus ise üretilen kartlarda 1 tane bile elektrikli araç yok. Lütfen buna göre internetten yapılacak küçük bir araştırma ile elektrikli marka model araçlar database'e eklensin ve kartlarda yerini alsın.
+```
+
+**Yanıt özeti:**
+- `renk` alanı `ilan` tablosuna eklendi; eski SQLite veritabanında sütun yoksa mevcut kayıtları silmeden `Belirtilmemiş` varsayılanıyla migration yapılır.
+- İzinli renkler hem veritabanı kısıtında hem seçenekler API'sinde tanımlandı; kartlarda renk görünür. Seed tekrar çalıştırıldığında yalnızca örnek ilanların rengi güncellenir.
+- Üç yeni örnek elektrikli araç eklendi: BYD Atto 3, MG4 Electric ve Tesla Model Y. Var olan Opel Corsa-e korunur. Bu örnek ilanların fiyat ve kullanım verileri eğitim amacıyla uydurmadır.
+- Model araştırmasında MG'nin resmi sayfası MG4 EV'yi elektrikli hatchback olarak tanımlar. BYD Atto 3 ve Tesla Model Y türleri, görsel kaynaklarının Wikimedia Commons açıklamalarında elektrikli araç olarak doğrulandı:
+  - https://www.mgmotor.eu/model/mg4-ev
+  - https://commons.wikimedia.org/wiki/File:BYD_Atto_3_in_Tanah_Merah_Ferry_Terminal_-_Singapore_(13_July_%2724).jpg
+  - https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_CRI_12_2021_2486.jpg
+- Yeni yerel görsellerin lisans/atıf kayıtları `static/gorsel-kaynaklari.txt` dosyasına eklendi.
+
+**Karar:**
+> GÖKSEL YAZACAK
+
+**Gerekçe:**
+> GÖKSEL YAZACAK
+
+---
+
 ## Kod açıklamaları
 
 İki açıklamayı Göksel kendi sözleriyle yazar. Aşağıda yalnızca kod parçaları ve dosya adları var.
